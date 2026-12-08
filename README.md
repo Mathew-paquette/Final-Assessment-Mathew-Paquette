@@ -36,6 +36,7 @@ main/CMakeLists.txt — Registers all .c source files for ESP-IDF compilation.
 5. Circuit Photo
 Upload a clear, well-lit photo of your wired breadboard (showing the ESP32-S3, 2N7000 level shifter, LCD1602, MPU-6050, RGB LED, and Keypad) into an images/ folder in your repo and update the filename below.
 
+
 Working Breadboard Circuit
 6. Working Project Demo Video
 Record a short 30–60 second working video showing:
