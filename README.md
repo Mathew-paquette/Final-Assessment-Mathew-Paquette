@@ -8,7 +8,7 @@ Board & Framework	ESP32-S3-DevKitC-1 (ESP-IDF in VS Code, C / FreeRTOS)
 2. Project Overview
 (Write 3–4 concise sentences describing what your system does: 4-digit keypad authentication, RGB LED indicators, shared I²C bus on GPIO 38/37 with MPU-6050 and 5 V LCD1602 using a 2N7000 MOSFET level shifter, and multi-file HAL firmware.)
 
-In this project, I built a smart authentication system that prompts the user to enter a password. A blue LED indicates that the system is in idle mode. If the correct password is entered, a green LED turns on for 5 seconds, allowing the user to view the room's acceleration, gyroscope, and temperature data. If an incorrect password is entered, access is denied, and a red LED lights up for 2 seconds to indicate the failed authentication attempt.
+In this project, I built a smart authentication system that prompts the user to enter a password. A blue LED indicates that the system is in idle mode. If the correct password is entered, a green LED turns on for 5 seconds, allowing the user to view the room's acceleration, gyroscope, and temperature data. If an incorrect password is entered, access is denied, and a red LED lights up for 2 seconds to indicate the failed authentication attempt. We use the 2N7000 MOSFET to power multiple devices that require different voltage levels. For example, the LCD screen operates at 5 V, while the MPU-6500 sensor requires only 3.3 V. By connecting both voltage levels through the 2N7000, it can act as a level shifter between the devices. This allows communication between components operating at different voltages, reducing the number of connections required.
 
 3. Hardware Components & GPIO Pinout
 Fill in the exact GPIO pins you used on your ESP32-S3-DevKitC-1:
