@@ -27,10 +27,11 @@ RGB LED	Blue	GPIO 6	220–330 Ω resistor
 4. Firmware Architecture (Multi-File HAL)
 Briefly list the .h and .c files inside your main/ folder and what each module handles:
 
-main/main.c — [e.g., System startup, main loop, PIN verification and state coordination]
-main/[keypad_hal.h / .c] — [e.g., 4x4 keypad GPIO initialization and key scanning]
-main/[i2c_devices.h / .c] — [e.g., Shared I2C init on GPIO 38/37, MPU-6050 reads, LCD1602 display helpers]
-main/[rgb_hal.h / .c] — [e.g., RGB LED color helper functions (Red, Green, Blue, Off)]
+main/main.c — Main application for PIN entry and MPU-6050 sensor readings
+main/i2c_devices.c — I2C drivers for MPU-6050 sensor and LCD1602 display configuration
+main/i2c_devices.h — I2C sensor and LCD1602 functions
+main/io_hal.c — GPIO keypad and RGB LED configuration
+main/io_hal.h — Keypad and RGB LED GPIO functions
 main/CMakeLists.txt — Registers all .c source files for ESP-IDF compilation.
 5. Circuit Photo
 Upload a clear, well-lit photo of your wired breadboard (showing the ESP32-S3, 2N7000 level shifter, LCD1602, MPU-6050, RGB LED, and Keypad) into an images/ folder in your repo and update the filename below.
