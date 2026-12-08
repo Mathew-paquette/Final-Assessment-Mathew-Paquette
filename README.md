@@ -19,7 +19,7 @@ Shared I²C Bus	SCL (3.3 V side)	GPIO 37	Shared by MPU-6050 (0x68) & 2N7000 Leve
 MPU-6050 (I²C)	VCC / GND	—	3.3 V / GND (Address: 0x68, AD0 → GND)
 LCD1602 (I²C)	VCC / GND / SDA_5V / SCL_5V	via 2N7000	5 V / GND (Address: [0x27 or 0x3F])
 2N7000 Level Shifter	2× 2N7000 + 4× 10 kΩ	GPIO 38 / 37	Gate → 3.3 V, Source → 3.3 V side, Drain → 5 V side
-RGB LED	Red	GPIO 5	220–330 Ω resistor (Common Cathode)
+RGB LED	Red	GPIO 5	220–330 Ω resistor (Common Anode)
 RGB LED	Green	GPIO 4	220–330 Ω resistor
 RGB LED	Blue	GPIO 6	220–330 Ω resistor
 4×4 Keypad	Row 1 – Row 4	GPIO 15,16,17,18	
