@@ -46,7 +46,7 @@ Correct PIN (Green LED + LCD "Access Granted!" + MPU-6050 Accel, Gyro, and Temp 
 Clean reset back to "Enter Key Code:"
 How to add your video: Either drag-and-drop a short .mp4 (≤ 10 MB) straight into the GitHub README.md editor, OR upload it to your Cégep OneDrive (set sharing to "People in Cégep Heritage College with the link can view") / Unlisted YouTube and paste the link below:
 
-Demo Video Link: [Paste video link here (set permission properly)]
+Demo Video Link: https: //youtube.com/shorts/1xDZ4A3woI0?si=UzB6Fmj6MJfUmO6E
 7. How to Build & Flash
 Open this project folder in VS Code with the ESP-IDF Extension.
 Set target to esp32s3.
