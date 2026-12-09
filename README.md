@@ -1,6 +1,3 @@
-<img width="3023" height="4031" alt="Image (1)" src="https://github.com/user-attachments/assets/e1e69bec-df15-4ad4-9ca1-1f97e3fec7c5" />
-<img width="3023" height="4031" alt="Image (1)" src="https://github.com/user-attachments/assets/5d115652-421f-455c-aff3-e566c5a5b305" />
-<img width="3023" height="4031" alt="Image (1) (1)" src="https://github.com/user-attachments/assets/fb480dba-0c0d-4d18-b8aa-918f7e83ecdc" />
 Programming 3 (243-CD3-HR) — Smart Authentication System
 
 1. Student Information
@@ -38,7 +35,7 @@ main/io_hal.h — Keypad and RGB LED GPIO functions
 main/CMakeLists.txt — Registers all .c source files for ESP-IDF compilation.
 5. Circuit Photo
 Upload a clear, well-lit photo of your wired breadboard (showing the ESP32-S3, 2N7000 level shifter, LCD1602, MPU-6050, RGB LED, and Keypad) into an images/ folder in your repo and update the filename below.
-
+<img width="3023" height="4031" alt="Image (1)" src="https://github.com/user-attachments/assets/e1e69bec-df15-4ad4-9ca1-1f97e3fec7c5" />
 Working Breadboard Circuit
 6. Working Project Demo Video
 Record a short 30–60 second working video showing:
