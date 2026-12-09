@@ -54,5 +54,5 @@ Run Build, Flash, and Monitor (idf.py build flash monitor).
 8. Quick Test Summary & Reflection
 Tests Passed:
 <img width="685" height="613" alt="image" src="https://github.com/user-attachments/assets/f678cc04-fdaf-4ef4-ba42-d8c0d3cc922d" />
-Biggest Challenge Solved: [1–2 sentences on one real hardware or software bug you fixed]
-Key Takeaway: [1–2 sentences on what you learned from integrating multi-file HAL, shared I2C, and MOSFET level shifting]
+Biggest Challenge Solved: The biggest challenge I solved was getting the LCD screen to print and display text correctly. I had to figure out how to send strings to the LCD and make them appear properly on the screen.
+Key Takeaway: Integrating a multi-file HAL taught me how modular code improves readability, debugging, and reuse by separating hardware-specific functions from the main application logic. Working with a shared I2C bus and MOSFET level shifting also showed me the importance of proper communication protocols and voltage compatibility when connecting 3.3 V and 5 V devices in the same embedded system.
