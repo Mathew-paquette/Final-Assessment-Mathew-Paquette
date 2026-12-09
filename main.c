@@ -27,29 +27,41 @@
  */
 static void show_password_screen(void)
 {
-    lcd1602_clear();
-    lcd1602_set_cursor(0, 0);
-    lcd1602_print("Enter PIN:");
-    lcd1602_set_cursor(0, 1);
-    rgb_blue();
+    lcd1602_clear(); /* Clear old text and characters from both LCD rows. */
+
+    lcd1602_set_cursor(0, 0); /* Move to the first column of the top row. */
+    lcd1602_print("Enter PIN:"); /* Display the PIN-entry title. */
+
+    lcd1602_set_cursor(0, 1); /* Move to the first column of the bottom row. */
+    lcd1602_print("    "); /* Clear the bottom row with four blank spaces. */
+
+    lcd1602_set_cursor(0, 1); /* Put the cursor back before the four PIN positions. */
+    rgb_blue(); /* Set the RGB LED to blue while waiting for PIN entry. */
 }
 
 /*
  * show_password
- * Displays one asterisk for each entered PIN digit and a blank for each
- * remaining digit position on the second row of the LCD1602.
+ *
+ * password: PIN digits stored in the character array.
+ * length: number of digits that have actually been entered.
+ *
+ * A 4-character mask is created and written to the entire bottom row.
+ * Only the first "length" positions become stars, while remaining positions
+ * remain blank. Using the length prevents stale array values from becoming stars.
  */
-static void show_password(char password[])
+static void show_password(char password[], int length)
 {
-    lcd1602_set_cursor(0, 1);
+    char mask[5] = "    "; /* Start with four blank positions and a null terminator. */
 
-    for (int i = 0; i < 4; i++) {
-        if (password[i] != '\0') {
-            lcd1602_print("*");
-        } else {
-            lcd1602_print(" ");
+    /* Replace a blank with a star for every entered PIN digit. */
+    for (int i = 0; i < length; i++) {
+        if (i < 4) { /* Never write beyond the four available LCD positions. */
+            mask[i] = '*';
         }
     }
+
+    lcd1602_set_cursor(0, 1); /* Move to the first position of the bottom row. */
+    lcd1602_print(mask); /* Replace the complete bottom row with the star mask. */
 }
 
 /*
@@ -155,7 +167,7 @@ static void password_loop(void)
                 password[length] = key;
                 length++;
                 password[length] = '\0';
-                show_password(password);
+                show_password(password, length);
             }
         }
 
@@ -163,7 +175,7 @@ static void password_loop(void)
             if (length > 0) {
                 length--;
                 password[length] = '\0';
-                show_password(password);
+                show_password(password, length);
             }
         }
 
@@ -206,26 +218,72 @@ static void password_loop(void)
 
 /*
  * app_main
- * Initializes all hardware modules and peripherals, wakes the MPU-6050,
- * shows a startup message, and starts the continuous PIN-entry loop.
+ *
+ * This is the ESP-IDF application's entry point. The FreeRTOS runtime calls
+ * this function once after the system and startup services have initialized.
+ * app_main configures the project's hardware, wakes the motion sensor,
+ * provides a short startup indication, and then enters the PIN-entry loop.
  */
 void app_main(void)
 {
+    /*
+     * Initialize the general I/O hardware abstraction layer. This configures
+     * the keypad GPIO lines and RGB LED pins before any keypad or LED access
+     * is made later in the program.
+     */
     io_hal_init();
+
+    /*
+     * Configure ESP32-S3 I2C port 0 as an I2C master and install the ESP-IDF
+     * I2C driver. This prepares the shared I2C bus for both the LCD and
+     * MPU-6050 devices.
+     */
     i2c_devices_init();
+
+    /*
+     * Run the HD44780 4-bit startup sequence for the LCD1602 I2C backpack,
+     * configure a 2-line display, enable the display, and clear old data.
+     */
     lcd1602_init();
 
+    /* Clear anything left over from the LCD power-on state. */
     lcd1602_clear();
+
+    /* Move the cursor to column 0 of the top row. */
     lcd1602_set_cursor(0, 0);
+
+    /* Display the startup status while hardware initialization completes. */
     lcd1602_print("System Starting");
+
+    /* Set the RGB LED to blue to indicate that startup is in progress. */
     rgb_blue();
 
+    /*
+     * Write the MPU-6050 PWR_MGMT_1 register with 0x00. This releases the
+     * sensor from sleep mode and enables normal accelerometer, gyroscope,
+     * and temperature readings.
+     */
     esp_err_t result = mpu6050_wake();
 
+    /*
+     * Check the I2C write result. ESP_OK means the wake command succeeded;
+     * any other value indicates an I2C or MPU-6050 communication failure.
+     * The failure is reported without stopping the PIN-entry application.
+     */
     if (result != ESP_OK) {
         printf("MPU-6050 wake failed\n");
     }
 
+    /*
+     * Keep the startup message visible briefly and allow the sensor, LCD,
+     * and other initialized peripherals to settle before proceeding.
+     */
     vTaskDelay(pdMS_TO_TICKS(800));
+
+    /*
+     * Enter the application's continuous PIN-entry loop. This function does
+     * not normally return because it repeatedly scans the keypad, updates
+     * the LCD, checks the PIN, and controls the RGB LED indefinitely.
+     */
     password_loop();
 }
